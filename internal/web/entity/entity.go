@@ -161,6 +161,8 @@ type AllSetting struct {
 	SubClashEnableRouting bool   `json:"subClashEnableRouting" form:"subClashEnableRouting"`
 	SubClashRules         string `json:"subClashRules" form:"subClashRules"`
 	SubClashRemoteDNS     bool   `json:"subClashRemoteDNS" form:"subClashRemoteDNS"`
+	SubJsonFragment       string `json:"subJsonFragment" form:"subJsonFragment"`
+	SubJsonNoises         string `json:"subJsonNoises" form:"subJsonNoises"`
 	SubJsonMux            string `json:"subJsonMux" form:"subJsonMux"`
 	SubJsonRules          string `json:"subJsonRules" form:"subJsonRules"`
 	SubJsonRoutingRules   string `json:"subJsonRoutingRules" form:"subJsonRoutingRules"`

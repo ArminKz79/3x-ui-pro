@@ -154,7 +154,9 @@ export interface AllSetting {
   subJsonDns: string;
   subJsonEnable: boolean;
   subJsonFinalMask: string;
+  subJsonFragment: string;
   subJsonMux: string;
+  subJsonNoises: string;
   subJsonObservatory: string;
   subJsonPath: string;
   subJsonRoutingRules: string;
@@ -370,7 +372,9 @@ export interface AllSettingView {
   subJsonDns: string;
   subJsonEnable: boolean;
   subJsonFinalMask: string;
+  subJsonFragment: string;
   subJsonMux: string;
+  subJsonNoises: string;
   subJsonObservatory: string;
   subJsonPath: string;
   subJsonRoutingRules: string;

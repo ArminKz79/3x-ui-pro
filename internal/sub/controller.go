@@ -117,6 +117,8 @@ type subControllerConfig struct {
 	remarkTemplate string
 	updateInterval string
 
+	subJsonFragment       string
+	subJsonNoises         string
 	subJsonMux            string
 	subJsonRules          string
 	subJsonRoutingRules   string
@@ -206,6 +208,14 @@ func WithSUBRemarkTemplate(value string) SUBControllerOption {
 
 func WithSUBUpdateInterval(value string) SUBControllerOption {
 	return func(config *subControllerConfig) { config.updateInterval = value }
+}
+
+func WithSUBJsonFragment(value string) SUBControllerOption {
+	return func(config *subControllerConfig) { config.subJsonFragment = value }
+}
+
+func WithSUBJsonNoises(value string) SUBControllerOption {
+	return func(config *subControllerConfig) { config.subJsonNoises = value }
 }
 
 func WithSUBJsonMux(value string) SUBControllerOption {
@@ -319,6 +329,7 @@ func NewSUBController(g *gin.RouterGroup, options ...SUBControllerOption) *SUBCo
 	sub := NewSubService(config.remarkTemplate)
 	releaseSettingsCache := sub.enableSettingsCache()
 	subJsonSvc := NewSubJsonService(config.subJsonMux, config.subJsonRules, config.subJsonFinalMask, config.subJsonRoutingRules, sub)
+	subJsonSvc.SetFragmentAndNoises(config.subJsonFragment, config.subJsonNoises)
 	subJsonSvc.SetObservatoryConfig(config.subJsonObservatory)
 	subJsonSvc.SetDnsConfig(config.subJsonDns)
 	a := &SUBController{

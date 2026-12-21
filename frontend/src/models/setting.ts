@@ -94,6 +94,8 @@ export class AllSetting {
   subClashEnableRouting = false;
   subClashRules = '';
   subClashRemoteDNS = false;
+  subJsonFragment = '';
+  subJsonNoises = '';
   subJsonMux = '';
   subJsonRules = '';
   subJsonRoutingRules = '';

@@ -210,6 +210,8 @@ var defaultValueMap = map[string]string{
 	"subClashEnableRouting":       "false",
 	"subClashRules":               "",
 	"subClashRemoteDNS":           "false",
+	"subJsonFragment":             "",
+	"subJsonNoises":               "",
 	"subJsonMux":                  "",
 	"subJsonRules":                "",
 	"subJsonRoutingRules":         "",
@@ -1358,6 +1360,14 @@ func (s *SettingService) GetSubClashRules() (string, error) {
 
 func (s *SettingService) GetSubClashRemoteDNS() (bool, error) {
 	return s.getBool("subClashRemoteDNS")
+}
+
+func (s *SettingService) GetSubJsonFragment() (string, error) {
+	return s.getString("subJsonFragment")
+}
+
+func (s *SettingService) GetSubJsonNoises() (string, error) {
+	return s.getString("subJsonNoises")
 }
 
 func (s *SettingService) GetSubJsonMux() (string, error) {

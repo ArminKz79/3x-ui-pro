@@ -483,7 +483,13 @@ export const SCHEMAS: Record<string, unknown> = {
       "subJsonFinalMask": {
         "type": "string"
       },
+      "subJsonFragment": {
+        "type": "string"
+      },
       "subJsonMux": {
+        "type": "string"
+      },
+      "subJsonNoises": {
         "type": "string"
       },
       "subJsonObservatory": {
@@ -818,7 +824,9 @@ export const SCHEMAS: Record<string, unknown> = {
       "subJsonDns",
       "subJsonEnable",
       "subJsonFinalMask",
+      "subJsonFragment",
       "subJsonMux",
+      "subJsonNoises",
       "subJsonObservatory",
       "subJsonPath",
       "subJsonRoutingRules",
@@ -1390,7 +1398,13 @@ export const SCHEMAS: Record<string, unknown> = {
       "subJsonFinalMask": {
         "type": "string"
       },
+      "subJsonFragment": {
+        "type": "string"
+      },
       "subJsonMux": {
+        "type": "string"
+      },
+      "subJsonNoises": {
         "type": "string"
       },
       "subJsonObservatory": {
@@ -1735,7 +1749,9 @@ export const SCHEMAS: Record<string, unknown> = {
       "subJsonDns",
       "subJsonEnable",
       "subJsonFinalMask",
+      "subJsonFragment",
       "subJsonMux",
+      "subJsonNoises",
       "subJsonObservatory",
       "subJsonPath",
       "subJsonRoutingRules",

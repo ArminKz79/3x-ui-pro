@@ -509,7 +509,13 @@
           "subJsonFinalMask": {
             "type": "string"
           },
+          "subJsonFragment": {
+            "type": "string"
+          },
           "subJsonMux": {
+            "type": "string"
+          },
+          "subJsonNoises": {
             "type": "string"
           },
           "subJsonObservatory": {
@@ -844,7 +850,9 @@
           "subJsonDns",
           "subJsonEnable",
           "subJsonFinalMask",
+          "subJsonFragment",
           "subJsonMux",
+          "subJsonNoises",
           "subJsonObservatory",
           "subJsonPath",
           "subJsonRoutingRules",
@@ -1416,7 +1424,13 @@
           "subJsonFinalMask": {
             "type": "string"
           },
+          "subJsonFragment": {
+            "type": "string"
+          },
           "subJsonMux": {
+            "type": "string"
+          },
+          "subJsonNoises": {
             "type": "string"
           },
           "subJsonObservatory": {
@@ -1761,7 +1775,9 @@
           "subJsonDns",
           "subJsonEnable",
           "subJsonFinalMask",
+          "subJsonFragment",
           "subJsonMux",
+          "subJsonNoises",
           "subJsonObservatory",
           "subJsonPath",
           "subJsonRoutingRules",

@@ -29,6 +29,7 @@ type SubJsonService struct {
 	configJson       map[string]any
 	defaultOutbounds []json_util.RawMessage
 	finalMask        string
+	fragmentOrNoises bool
 	mux              string
 	observatory      subBalancerObservatoryConfig
 
@@ -82,6 +83,38 @@ func NewSubJsonService(mux string, rules string, finalMask string, routingRules 
 		observatory:      defaultSubBalancerObservatoryConfig(),
 		SubService:       subService,
 	}
+}
+
+// SetFragmentAndNoises adds the "direct_out" freedom outbound that carries the
+// TLS-hello fragment and UDP noise settings, and makes every proxy stream dial
+// through it. Both arguments are raw JSON from the panel settings; when both
+// are empty this is a no-op.
+func (s *SubJsonService) SetFragmentAndNoises(fragment string, noises string) {
+	if fragment == "" && noises == "" {
+		return
+	}
+	settings := map[string]any{
+		"domainStrategy": "UseIP",
+		"redirect":       "",
+	}
+	if fragment != "" {
+		settings["fragment"] = json_util.RawMessage(fragment)
+	}
+	if noises != "" {
+		settings["noises"] = json_util.RawMessage(noises)
+	}
+	directOut := map[string]any{
+		"protocol": "freedom",
+		"settings": settings,
+		"tag":      "direct_out",
+	}
+	jsonBytes, err := json.MarshalIndent(directOut, "", "  ")
+	if err != nil {
+		logger.Warning("SubJsonService - fragment/noises settings are not valid JSON:", err)
+		return
+	}
+	s.defaultOutbounds = append(s.defaultOutbounds, jsonBytes)
+	s.fragmentOrNoises = true
 }
 
 // Re-resolved per call so an upstream edit reaches the documents without a
@@ -878,6 +911,9 @@ func (s *SubJsonService) streamData(stream string, clientKey string) map[string]
 		}
 	}
 	delete(streamSettings, "sockopt")
+	if s.fragmentOrNoises {
+		streamSettings["sockopt"] = json_util.RawMessage(`{"dialerProxy": "direct_out", "tcpKeepAliveIdle": 100}`)
+	}
 	dropServerOnlyFinalMasks(streamSettings["finalmask"])
 
 	// The inbound's own hop range becomes a mask first, so the global default yields to it.
