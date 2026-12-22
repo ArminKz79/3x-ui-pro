@@ -1,0 +1,47 @@
+From 2db3b9cb60057c5e1a32a7ae5d30b0c5f959958d Mon Sep 17 00:00:00 2001
+From: ArminKz79 <arminaabb@gmail.com>
+Date: Tue, 22 Dec 2026 14:56:59 +0330
+Subject: [PATCH] CI: stop building dev-latest on every push to main
+
+Release workflow now runs only for v*.*.* tags and manual dispatch.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01PTya2TTbddsBukvXMd7b15
+---
+ .github/workflows/release.yml | 17 +++--------------
+ 1 file changed, 3 insertions(+), 14 deletions(-)
+
+diff --git a/.github/workflows/release.yml b/.github/workflows/release.yml
+index 82e130e7..1b711944 100644
+--- a/.github/workflows/release.yml
++++ b/.github/workflows/release.yml
+@@ -2,23 +2,12 @@ name: Release 3X-UI
+ 
+ on:
+   workflow_dispatch:
+-  # Only main (dev channel) and version tags ship binaries; build any other
+-  # branch on demand via workflow_dispatch.
++  # Only version tags ship binaries (pushes to main no longer build or publish
++  # the rolling dev-latest release); build any branch on demand via
++  # workflow_dispatch.
+   push:
+-    branches:
+-      - main
+     tags:
+       - "v*.*.*"
+-    paths:
+-      - "**.go"
+-      - "go.mod"
+-      - "go.sum"
+-      - "**.sh"
+-      - "frontend/**"
+-      - "x-ui.service.debian"
+-      - "x-ui.service.arch"
+-      - "x-ui.service.rhel"
+-      - ".github/workflows/release.yml"
+ 
+ jobs:
+   build:
+-- 
+2.43.0
+
