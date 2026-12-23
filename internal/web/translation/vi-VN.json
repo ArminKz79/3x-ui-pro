@@ -122,7 +122,6 @@
     "outbounds": "Outbound",
     "apiDocs": "Tài liệu API",
     "donate": "Quyên góp",
-    "sponsors": "Nhà tài trợ",
     "hosts": "Hosts",
     "docs": "Tài liệu",
     "openMenu": "Mở menu",
@@ -846,7 +845,9 @@
           "switchFailed": "Không chuyển được: mục tiêu không qua phép kiểm tra hoặc kiểm tra REALITY thật",
           "switched": "Đã chuyển sang {target}"
         }
-      }
+      },
+      "usageMultiplier": "Hệ số",
+      "usageMultiplierHelp": "Hệ số nhân áp dụng cho lưu lượng của khách hàng trên inbound này khi tính vào hạn mức (1 = mức dùng thực tế)."
     },
     "clients": {
       "tabBasics": "Cơ bản",

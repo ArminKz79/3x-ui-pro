@@ -123,7 +123,6 @@
     "outbounds": "Outbounds",
     "apiDocs": "API Docs",
     "donate": "Donate",
-    "sponsors": "Sponsors",
     "docs": "Documentation",
     "openMenu": "Open menu",
     "pinSidebar": "Pin sidebar",
@@ -846,7 +845,9 @@
           "switchFailed": "Could not switch: the target failed the check or the real REALITY test",
           "switched": "Switched to {target}"
         }
-      }
+      },
+      "usageMultiplier": "Factor",
+      "usageMultiplierHelp": "Multiplier applied to client traffic on this inbound when it is counted against quotas (1 = real usage)."
     },
     "clients": {
       "tabBasics": "Basics",

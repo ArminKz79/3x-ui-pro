@@ -478,6 +478,7 @@ func adoptedWireConfigChanged(c, snapIb *model.Inbound) bool {
 		c.Port != snapIb.Port ||
 		c.Protocol != snapIb.Protocol ||
 		c.Total != snapIb.Total ||
+		normalizeInboundUsageMultiplier(c.UsageMultiplier) != normalizeInboundUsageMultiplier(snapIb.UsageMultiplier) ||
 		c.ExpiryTime != snapIb.ExpiryTime ||
 		c.StreamSettings != snapIb.StreamSettings ||
 		c.Sniffing != snapIb.Sniffing ||
@@ -498,6 +499,7 @@ func nodeInboundConfigUpdates(c, snapIb *model.Inbound) map[string]any {
 		"port":                    snapIb.Port,
 		"protocol":                snapIb.Protocol,
 		"total":                   snapIb.Total,
+		"usage_multiplier":        normalizeInboundUsageMultiplier(snapIb.UsageMultiplier),
 		"expiry_time":             snapIb.ExpiryTime,
 		"stream_settings":         snapIb.StreamSettings,
 		"sniffing":                snapIb.Sniffing,
@@ -524,6 +526,7 @@ func adoptedWireInbound(c, snapIb *model.Inbound, adoptedSettings string) *model
 	a.Port = snapIb.Port
 	a.Protocol = snapIb.Protocol
 	a.Total = snapIb.Total
+	a.UsageMultiplier = normalizeInboundUsageMultiplier(snapIb.UsageMultiplier)
 	a.ExpiryTime = snapIb.ExpiryTime
 	a.Settings = adoptedSettings
 	a.StreamSettings = snapIb.StreamSettings
@@ -955,6 +958,7 @@ func (s *InboundService) setRemoteTrafficLocked(nodeID int, snap *runtime.Traffi
 					SubSortIndex:          normalizeSubSortIndex(snapIb.SubSortIndex),
 					ExcludeFromSub:        snapIb.ExcludeFromSub,
 					Total:                 snapIb.Total,
+					UsageMultiplier:       normalizeInboundUsageMultiplier(snapIb.UsageMultiplier),
 					ExpiryTime:            snapIb.ExpiryTime,
 					Up:                    snapIb.Up,
 					Down:                  snapIb.Down,

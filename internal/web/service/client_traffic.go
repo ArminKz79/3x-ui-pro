@@ -340,5 +340,13 @@ func zeroClientTraffics(tx *gorm.DB, emails, keepOff []string) (int64, error) {
 			return 0, err
 		}
 	}
+	// The per-inbound usage rows mirror the counters just zeroed.
+	if emails == nil {
+		if err := resetAllClientInboundTraffic(tx); err != nil {
+			return 0, err
+		}
+	} else if err := resetClientInboundTrafficByEmails(tx, emails); err != nil {
+		return 0, err
+	}
 	return affected, nil
 }

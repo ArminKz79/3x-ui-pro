@@ -122,7 +122,6 @@
     "outbounds": "出站",
     "apiDocs": "API 文件",
     "donate": "捐贈",
-    "sponsors": "贊助商",
     "hosts": "主機",
     "docs": "文件",
     "openMenu": "開啟選單",
@@ -846,7 +845,9 @@
           "switchFailed": "無法切換：目標未通過檢查或真實 REALITY 測試",
           "switched": "已切換到 {target}"
         }
-      }
+      },
+      "usageMultiplier": "倍率",
+      "usageMultiplierHelp": "此入站上用戶端流量計入配額時使用的倍率（1 = 實際用量）。"
     },
     "clients": {
       "tabBasics": "基本",

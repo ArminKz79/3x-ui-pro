@@ -1047,7 +1047,8 @@ export const EXAMPLES: Record<string, unknown> = {
     "total": 0,
     "trafficReset": "never",
     "trafficResetDay": 1,
-    "up": 0
+    "up": 0,
+    "usageMultiplier": 1
   },
   "InboundClientIps": {
     "clientEmail": "",

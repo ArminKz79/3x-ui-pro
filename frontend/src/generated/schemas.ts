@@ -3946,6 +3946,11 @@ export const SCHEMAS: Record<string, unknown> = {
         "description": "Upload traffic in bytes",
         "format": "int64",
         "type": "integer"
+      },
+      "usageMultiplier": {
+        "description": "Billable usage multiplier; 1.00 means real usage",
+        "example": 1,
+        "type": "number"
       }
     },
     "required": [
@@ -3971,7 +3976,8 @@ export const SCHEMAS: Record<string, unknown> = {
       "total",
       "trafficReset",
       "trafficResetDay",
-      "up"
+      "up",
+      "usageMultiplier"
     ],
     "type": "object"
   },

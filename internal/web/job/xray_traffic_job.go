@@ -107,7 +107,14 @@ func (j *XrayTrafficJob) Run() {
 	if sample == nil {
 		return
 	}
-	traffics, clientTraffics := sample.traffics, sample.clients
+	traffics := sample.traffics
+	// Xray reports per-inbound runtime identities; everything below (informs,
+	// presence, the live speed column) works on logical client emails.
+	clientTraffics, canonicalErr := j.inboundService.CanonicalClientTrafficDeltas(sample.clients)
+	if canonicalErr != nil {
+		logger.Warning("canonicalize client traffic deltas failed:", canonicalErr)
+		clientTraffics = sample.clients
+	}
 	if clientsDisabled {
 		j.xrayService.ApplyPendingDepletionRestart()
 		websocket.BroadcastInvalidate(websocket.MessageTypeInbounds)

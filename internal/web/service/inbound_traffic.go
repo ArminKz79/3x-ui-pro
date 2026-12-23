@@ -148,6 +148,15 @@ func (s *InboundService) addClientTraffic(tx *gorm.DB, traffics []*xray.ClientTr
 	if len(traffics) == 0 {
 		return nil
 	}
+	// Runtime stat identities (per client, per inbound) are billed here with the
+	// inbound's usage multiplier; only legacy email-keyed rows continue below.
+	traffics, err = s.addAccurateClientInboundTraffic(tx, traffics)
+	if err != nil {
+		return fmt.Errorf("account per-inbound client traffic: %w", err)
+	}
+	if len(traffics) == 0 {
+		return nil
+	}
 	traffics, err = canonicalizeClientTraffic(tx, traffics)
 	if err != nil {
 		return fmt.Errorf("resolve client traffic identities: %w", err)

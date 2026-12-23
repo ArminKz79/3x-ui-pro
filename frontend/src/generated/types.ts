@@ -896,6 +896,7 @@ export interface Inbound {
   trafficReset: string;
   trafficResetDay: number;
   up: number;
+  usageMultiplier: number;
 }
 
 export interface InboundClientIps {

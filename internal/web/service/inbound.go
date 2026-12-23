@@ -1309,6 +1309,7 @@ func (s *InboundService) normalizeMtprotoXrayPort(inbound *model.Inbound, oldSet
 func (s *InboundService) AddInbound(inbound *model.Inbound) (*model.Inbound, bool, error) {
 	defer InvalidateSubData()
 	inbound.Id = 0
+	inbound.UsageMultiplier = normalizeInboundUsageMultiplier(inbound.UsageMultiplier)
 	if err := normalizeVlessFallbacks(inbound); err != nil {
 		return nil, false, err
 	}
@@ -2224,6 +2225,11 @@ func (s *InboundService) UpdateInbound(inbound *model.Inbound) (*model.Inbound, 
 		}
 
 		oldInbound.Total = inbound.Total
+		// An update that omits the field (older API clients) keeps the stored multiplier.
+		if inbound.UsageMultiplier > 0 {
+			oldInbound.UsageMultiplier = normalizeInboundUsageMultiplier(inbound.UsageMultiplier)
+		}
+		inbound.UsageMultiplier = oldInbound.UsageMultiplier
 		oldInbound.Remark = inbound.Remark
 		oldInbound.SubSortIndex = inbound.SubSortIndex
 		oldInbound.ExcludeFromSub = inbound.ExcludeFromSub

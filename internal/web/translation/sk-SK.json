@@ -123,7 +123,6 @@
     "outbounds": "Výstupy",
     "apiDocs": "Dokumentácia API",
     "donate": "Podporiť projekt",
-    "sponsors": "Sponzori",
     "docs": "Dokumentácia",
     "openMenu": "Otvoriť menu",
     "pinSidebar": "Pripnúť bočné menu",
@@ -846,7 +845,9 @@
           "switchFailed": "Prepnutie zlyhalo: cieľ neprešiel kontrolou alebo skutočným testom REALITY",
           "switched": "Prepnuté na {target}"
         }
-      }
+      },
+      "usageMultiplier": "Faktor",
+      "usageMultiplierHelp": "Násobiteľ použitý na prenos klientov tohto inboundu pri započítaní do kvót (1 = skutočná spotreba)."
     },
     "clients": {
       "tabBasics": "Základné údaje",

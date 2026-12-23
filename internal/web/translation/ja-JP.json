@@ -122,7 +122,6 @@
     "outbounds": "アウトバウンド",
     "apiDocs": "API ドキュメント",
     "donate": "寄付",
-    "sponsors": "スポンサー",
     "hosts": "ホスト",
     "docs": "ドキュメント",
     "openMenu": "メニューを開く",
@@ -846,7 +845,9 @@
           "switchFailed": "切り替えできません：ターゲットが確認または実際の REALITY テストに失敗しました",
           "switched": "{target} に切り替えました"
         }
-      }
+      },
+      "usageMultiplier": "倍率",
+      "usageMultiplierHelp": "このインバウンドのクライアント通信量をクォータに計上する際の倍率（1 = 実使用量）。"
     },
     "clients": {
       "tabBasics": "基本",

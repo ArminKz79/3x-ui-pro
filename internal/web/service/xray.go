@@ -16,6 +16,7 @@ import (
 	"github.com/mhsanaei/3x-ui/v3/internal/amneziawg"
 	"github.com/mhsanaei/3x-ui/v3/internal/amneziawgnet"
 	"github.com/mhsanaei/3x-ui/v3/internal/config"
+	"github.com/mhsanaei/3x-ui/v3/internal/database"
 	"github.com/mhsanaei/3x-ui/v3/internal/database/model"
 	"github.com/mhsanaei/3x-ui/v3/internal/logger"
 	"github.com/mhsanaei/3x-ui/v3/internal/tuic"
@@ -208,6 +209,11 @@ func (s *XrayService) GetXrayConfig() (*xray.Config, error) {
 	if err != nil {
 		return nil, err
 	}
+	if model.RuntimeStatEmailsEnabled() {
+		if pruneErr := pruneOrphanClientInboundTraffics(database.GetDB()); pruneErr != nil {
+			logger.Warning("prune orphan client inbound traffics failed:", pruneErr)
+		}
+	}
 	excludedClients, excludedInbounds := 0, 0
 	for _, inbound := range inbounds {
 		if !inbound.Enable {
@@ -245,6 +251,14 @@ func (s *XrayService) GetXrayConfig() (*xray.Config, error) {
 			return nil, listErr
 		}
 
+		// Every runtime user below is emitted under a per-inbound stat email; make
+		// sure each one has a mapping row so its traffic can be billed.
+		if model.RuntimeStatEmailsEnabled() && inbound.Protocol != model.WireGuard {
+			if mapErr := s.inboundService.EnsureClientInboundTrafficMappingsForInbound(inbound.Id); mapErr != nil {
+				return nil, mapErr
+			}
+		}
+
 		clientStats := inbound.ClientStats
 		enableMap := make(map[string]bool, len(clientStats))
 		for _, clientTraffic := range clientStats {
@@ -270,7 +284,11 @@ func (s *XrayService) GetXrayConfig() (*xray.Config, error) {
 			if !flowAllowed {
 				flow = ""
 			}
-			entry := map[string]any{"email": c.Email}
+			runtimeEmail := model.RuntimeClientEmailForInbound(inbound, c.Email)
+			if runtimeEmail == "" {
+				runtimeEmail = c.Email
+			}
+			entry := map[string]any{"email": runtimeEmail}
 			switch inbound.Protocol {
 			case model.VLESS:
 				if c.ID != "" {
@@ -1455,7 +1473,7 @@ func (s *XrayService) GetOnlineUsers() ([]xray.OnlineUser, bool, error) {
 		process.SetOnlineAPISupport(xray.OnlineAPISupported)
 		logger.Info("xray core supports the online-stats API; using connection-based onlines and access-log-free IP limit")
 	}
-	return users, true, nil
+	return canonicalOnlineUsers(users), true, nil
 }
 
 // BalancerStatus is the live view of one balancer for the panel UI. Running

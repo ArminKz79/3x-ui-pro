@@ -1005,6 +1005,7 @@ func (x *XrayAPI) AddUser(Protocol string, inboundTag string, user map[string]an
 	if err != nil {
 		return err
 	}
+	userEmail = runtimeEmail(inboundTag, userEmail)
 
 	account, err := buildUserAccount(Protocol, user)
 	if err != nil {
@@ -1020,7 +1021,7 @@ func (x *XrayAPI) AddUser(Protocol string, inboundTag string, user map[string]an
 	client := *x.HandlerServiceClient
 
 	if account.Type == legacyShadowsocksAccountType {
-		_ = x.RemoveUser(inboundTag, userEmail)
+		_ = x.removeRuntimeUser(inboundTag, userEmail)
 	}
 
 	ctx, cancel := context.WithTimeout(context.Background(), handlerRPCTimeout)
@@ -1106,8 +1107,29 @@ func (x *XrayAPI) RemoveWireguardPeer(inboundTag, publicKey string) error {
 	return x.RemoveWireguardUsers(inboundTag, wireguardRemovalEmail)
 }
 
-// RemoveUser removes a user from an inbound in the Xray core by email.
+// RemoveUser removes a user from an inbound in the Xray core by email. The email
+// is the logical client email; it is translated to the runtime identity the core
+// knows the user by.
 func (x *XrayAPI) RemoveUser(inboundTag, email string) error {
+	return x.removeRuntimeUser(inboundTag, runtimeEmail(inboundTag, email))
+}
+
+// RuntimeEmailResolver maps a logical client email to the email Xray registers
+// the user under on the inbound with that tag. nil keeps the logical email.
+var RuntimeEmailResolver func(inboundTag, logicalEmail string) string
+
+func runtimeEmail(inboundTag, email string) string {
+	if RuntimeEmailResolver == nil {
+		return email
+	}
+	if mapped := RuntimeEmailResolver(inboundTag, email); mapped != "" {
+		return mapped
+	}
+	return email
+}
+
+// removeRuntimeUser removes a user by the email Xray actually holds.
+func (x *XrayAPI) removeRuntimeUser(inboundTag, email string) error {
 	if x.HandlerServiceClient == nil {
 		return common.NewError("xray HandlerServiceClient is not initialized")
 	}

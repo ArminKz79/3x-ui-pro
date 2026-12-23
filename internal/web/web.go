@@ -21,6 +21,7 @@ import (
 	"github.com/mhsanaei/3x-ui/v3/internal/amneziawgkern"
 	"github.com/mhsanaei/3x-ui/v3/internal/amneziawgnet"
 	"github.com/mhsanaei/3x-ui/v3/internal/config"
+	"github.com/mhsanaei/3x-ui/v3/internal/database/model"
 	"github.com/mhsanaei/3x-ui/v3/internal/eventbus"
 	"github.com/mhsanaei/3x-ui/v3/internal/logger"
 	"github.com/mhsanaei/3x-ui/v3/internal/mtproto"
@@ -152,6 +153,9 @@ type Server struct {
 // NewServer installs the share-link provider before anything serves, so an early link request
 // no longer gets "sub link provider not registered".
 func NewServer(subLinkProvider service.SubLinkProvider) *Server {
+	// Xray counts traffic per client and per inbound so each inbound can carry its
+	// own usage multiplier.
+	model.EnableRuntimeStatEmails()
 	if subLinkProvider != nil {
 		service.RegisterSubLinkProvider(subLinkProvider)
 	}

@@ -212,6 +212,7 @@ function buildAddModeValues(): InboundFormValues {
     tag: '',
     enable: true,
     trafficReset: 'never',
+    usageMultiplier: 1,
   });
 }
 
@@ -778,6 +779,14 @@ export default function InboundFormModal({
         tooltip={t('pages.inbounds.form.subSortIndexHelp')}
       >
         <InputNumber />
+      </FormField>
+
+      <FormField
+        name="usageMultiplier"
+        label={t('pages.inbounds.usageMultiplier')}
+        tooltip={t('pages.inbounds.usageMultiplierHelp')}
+      >
+        <InputNumber min={1} max={10} step={0.25} />
       </FormField>
 
       <FormField

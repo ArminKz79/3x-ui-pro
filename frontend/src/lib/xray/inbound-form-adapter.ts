@@ -48,6 +48,7 @@ export interface RawInboundRow {
   up?: number;
   down?: number;
   total?: number;
+  usageMultiplier?: number;
   remark?: string;
   enable?: boolean;
   expiryTime?: number;
@@ -71,6 +72,7 @@ export interface WireInboundPayload {
   up: number;
   down: number;
   total: number;
+  usageMultiplier: number;
   remark: string;
   enable: boolean;
   expiryTime: number;
@@ -114,6 +116,12 @@ function coerceJsonObject(value: unknown): Record<string, unknown> {
 
 const TRAFFIC_RESETS: TrafficReset[] = ['never', 'hourly', 'daily', 'weekly', 'monthly'];
 const SHARE_ADDR_STRATEGIES: ShareAddrStrategy[] = ['node', 'listen', 'custom'];
+
+function coerceUsageMultiplier(v: unknown): number {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return 1;
+  return Math.min(10, Math.max(1, Math.round(n * 100) / 100));
+}
 
 function coerceTrafficReset(v: unknown): TrafficReset {
   return typeof v === 'string' && (TRAFFIC_RESETS as string[]).includes(v)
@@ -227,6 +235,7 @@ export function rawInboundToFormValues(row: RawInboundRow): InboundFormValues {
     up: row.up ?? 0,
     down: row.down ?? 0,
     total: row.total ?? 0,
+    usageMultiplier: coerceUsageMultiplier(row.usageMultiplier),
     trafficReset: coerceTrafficReset(row.trafficReset),
     trafficResetDay: Math.min(31, Math.max(1, row.trafficResetDay ?? 1)),
     preserveClientTraffic: row.preserveClientTraffic ?? false,
@@ -381,6 +390,7 @@ export function formValuesToWirePayload(
     up: values.up,
     down: values.down,
     total: values.total,
+    usageMultiplier: values.usageMultiplier,
     remark: values.remark,
     enable: values.enable,
     expiryTime: values.expiryTime,

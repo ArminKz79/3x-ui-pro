@@ -122,7 +122,6 @@
     "outbounds": "Outbound",
     "apiDocs": "Dokumentasi API",
     "donate": "Donasi",
-    "sponsors": "Sponsor",
     "hosts": "Host",
     "docs": "Dokumentasi",
     "openMenu": "Buka menu",
@@ -846,7 +845,9 @@
           "switchFailed": "Tidak bisa mengganti: target gagal pemeriksaan atau tes REALITY nyata",
           "switched": "Diganti ke {target}"
         }
-      }
+      },
+      "usageMultiplier": "Faktor",
+      "usageMultiplierHelp": "Pengali yang diterapkan pada trafik klien di inbound ini saat dihitung terhadap kuota (1 = penggunaan sebenarnya)."
     },
     "clients": {
       "tabBasics": "Dasar",

@@ -122,7 +122,6 @@
     "outbounds": "Salidas",
     "apiDocs": "Documentación de la API",
     "donate": "Donar",
-    "sponsors": "Patrocinadores",
     "hosts": "Hosts",
     "docs": "Documentación",
     "openMenu": "Abrir menú",
@@ -846,7 +845,9 @@
           "switchFailed": "No se pudo cambiar: el destino no superó la comprobación o la prueba REALITY real",
           "switched": "Cambiado a {target}"
         }
-      }
+      },
+      "usageMultiplier": "Factor",
+      "usageMultiplierHelp": "Multiplicador aplicado al tráfico de los clientes de este inbound al contarlo contra las cuotas (1 = uso real)."
     },
     "clients": {
       "tabBasics": "Básico",
