@@ -17,6 +17,8 @@
   <a href="https://docs.sanaei.dev"><img src="https://img.shields.io/badge/docs-docs.sanaei.dev-22d3ee" alt="Documentation"></a>
 </p>
 
+<div dir="rtl">
+
 # 3x-ui-pro
 
 **3x-ui-pro** یک فورک از پنل متن‌باز [3x-ui](https://github.com/MHSanaei/3x-ui) (ساخته‌ی MHSanaei) است؛ پنل تحت وب برای مدیریت سرورهای [Xray-core](https://github.com/XTLS/Xray-core) با پشتیبانی از چندین پروتکل پروکسی و VPN. این فورک بر پایه‌ی نسخه‌ی **v3.13.0** است و چند قابلیت کاربردی به آن اضافه یا برگردانده شده است.
@@ -80,15 +82,23 @@
 
 ## نصب
 
+<div dir="ltr">
+
 ```bash
 bash <(curl -Ls https://raw.githubusercontent.com/ArminKz79/3x-ui-pro/main/install.sh)
 ```
 
+</div>
+
 برای نصب یک نسخه‌ی مشخص، تگ آن را به انتهای دستور اضافه کنید (مثلاً `v1.1.0`):
+
+<div dir="ltr">
 
 ```bash
 bash <(curl -Ls https://raw.githubusercontent.com/ArminKz79/3x-ui-pro/main/install.sh) v1.1.0
 ```
+
+</div>
 
 در حین نصب نام کاربری، رمز عبور و مسیر دسترسی تصادفی ساخته می‌شود. بعد از نصب با دستور `x-ui` منوی مدیریت باز می‌شود (شروع و توقف سرویس، دیدن یا ریست اطلاعات ورود، مدیریت SSL و غیره).
 
@@ -96,9 +106,13 @@ bash <(curl -Ls https://raw.githubusercontent.com/ArminKz79/3x-ui-pro/main/insta
 
 ### به‌روزرسانی
 
+<div dir="ltr">
+
 ```bash
 bash <(curl -Ls https://raw.githubusercontent.com/ArminKz79/3x-ui-pro/main/update.sh)
 ```
+
+</div>
 
 قبل از به‌روزرسانی از دیتابیس (`/etc/x-ui/x-ui.db`) نسخه‌ی پشتیبان بگیرید. اگر از 3x-ui اصلی مهاجرت می‌کنید هم همین دستور را اجرا کنید و اول روی یک سرور تست امتحان کنید.
 
@@ -119,18 +133,26 @@ bash <(curl -Ls https://raw.githubusercontent.com/ArminKz79/3x-ui-pro/main/updat
 
 انتخاب پایگاه داده با متغیرهای محیطی زیر است (نصب‌کننده آن‌ها را در `/etc/default/x-ui` می‌نویسد):
 
+<div dir="ltr">
+
 ```
 XUI_DB_TYPE=postgres
 XUI_DB_DSN=postgres://xui:password@127.0.0.1:5432/xui?sslmode=disable
 ```
 
+</div>
+
 انتقال از SQLite به PostgreSQL:
+
+<div dir="ltr">
 
 ```bash
 x-ui migrate-db --dsn "postgres://xui:password@127.0.0.1:5432/xui?sslmode=disable"
 # بعد XUI_DB_TYPE و XUI_DB_DSN را در /etc/default/x-ui بگذارید و ری‌استارت کنید:
 systemctl restart x-ui
 ```
+
+</div>
 
 فایل SQLite دست‌نخورده می‌ماند. بعد از اطمینان از کار کردن پایگاه جدید، خودتان آن را پاک کنید.
 
@@ -174,3 +196,5 @@ systemctl restart x-ui
 ## لایسنس
 
 [GPL-3.0](LICENSE)
+
+</div>
