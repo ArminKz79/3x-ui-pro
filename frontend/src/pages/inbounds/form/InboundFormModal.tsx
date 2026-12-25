@@ -797,7 +797,7 @@ export default function InboundFormModal({
         label={t('pages.inbounds.usageMultiplier')}
         tooltip={t('pages.inbounds.usageMultiplierHelp')}
       >
-        <InputNumber min={1} max={10} step={0.25} />
+        <InputNumber min={1} max={50} step={0.25} />
       </FormField>
 
       <FormField

@@ -30,7 +30,7 @@ Built as an enhanced fork of the original X-UI project, 3X-UI adds broader proto
 
 - **Fragmentation and Noises are back in Sub Formats.** Upstream replaced them with a *Final Mask* tab; this fork restores the v3.2.7 behaviour: the *Fragmentation* and *Noises* tabs, and the `direct_out` freedom outbound (with `fragment` / `noises` and `sockopt.dialerProxy`) in generated JSON subscriptions.
 - **Sponsor banners removed.** No sponsor banners on the login page or dashboard, and no *Sponsors* page, menu entry or command-palette entry.
-- **Per-inbound usage multiplier.** Each inbound has a *usage multiplier* (1 to 10, step 0.25). Billable traffic is the real traffic times the multiplier. It is accounted per client *per inbound*, so a client attached to several inbounds with different multipliers is billed correctly. Presence, speed and traffic informs keep using real bytes. Ported from [Heimdall-Panel](https://github.com/foxiranm5-star/Heimdall-Panel).
+- **Per-inbound usage multiplier.** Each inbound has a *usage multiplier* (1 to 50, step 0.25). Billable traffic is the real traffic times the multiplier. It is accounted per client *per inbound*, so a client attached to several inbounds with different multipliers is billed correctly. Presence, speed and traffic informs keep using real bytes. Ported from [Heimdall-Panel](https://github.com/foxiranm5-star/Heimdall-Panel).
 - **Install, update and the panel's self-update use this repository's releases** instead of upstream's.
 
 The fork is not synced with upstream automatically; new upstream versions are merged by hand. Credit for the panel goes to [MHSanaei](https://github.com/MHSanaei) and the 3x-ui contributors. Licensed under GPL-3.0, like upstream.

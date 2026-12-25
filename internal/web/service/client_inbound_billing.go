@@ -53,8 +53,8 @@ func normalizeInboundUsageMultiplier(v float64) float64 {
 	if v < 1 {
 		return 1
 	}
-	if v > 10 {
-		return 10
+	if v > 50 {
+		return 50
 	}
 	return v
 }

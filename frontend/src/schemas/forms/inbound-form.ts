@@ -74,7 +74,7 @@ export const InboundDbFieldsSchema = z.object({
   up: z.number().int().min(0).default(0),
   down: z.number().int().min(0).default(0),
   total: z.number().int().min(0).default(0),
-  usageMultiplier: z.number().min(1).max(10).default(1),
+  usageMultiplier: z.number().min(1).max(50).default(1),
   trafficReset: TrafficResetSchema.default('never'),
   trafficResetDay: z.number().int().min(1).max(31).default(1),
   preserveClientTraffic: z.boolean().default(false),

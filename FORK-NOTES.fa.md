@@ -20,7 +20,7 @@
 بنرهای اسپانسر صفحه‌ی ورود و داشبورد، صفحه‌ی `/sponsors`، گزینه‌های سایدبار و روتر و پالت فرمان، و کلید `menu.sponsors` در هر ۱۴ زبان حذف شد. فایل‌ها: `LoginPage.tsx`، `IndexPage.tsx`، `CommandPalette.tsx`، `panelRoutes.tsx`. کامپوننت‌های بی‌استفاده‌ی اسپانسر عمداً در پروژه مانده‌اند تا تفاوت کد کم باشد.
 
 ### ۱.۳ ضریب مصرف برای هر اینباند
-پورت کامل پروژه‌ی https://github.com/foxiranm5-star/Heimdall-Panel با تطبیق. هر اینباند فیلد `UsageMultiplier` دارد (ستون `usage_multiplier`، پیش‌فرض 1.00، بازه‌ی ۱ تا ۱۰، گام ۰٫۲۵ در رابط، نرمال‌سازی با `normalizeInboundUsageMultiplier`).
+پورت کامل پروژه‌ی https://github.com/foxiranm5-star/Heimdall-Panel با تطبیق. هر اینباند فیلد `UsageMultiplier` دارد (ستون `usage_multiplier`، پیش‌فرض 1.00، بازه‌ی ۱ تا ۵۰، گام ۰٫۲۵ در رابط، نرمال‌سازی با `normalizeInboundUsageMultiplier`).
 
 طراحی:
 - Xray هر کلاینت را زیر ایمیل آماری مخصوص هر اینباند می‌شمارد: `hmstat_<inboundId>_<هش ۱۶ کاراکتری>`. نگاشت در جدول `client_inbound_traffics` (مدل `ClientInboundTraffic`، `stat_email` یکتا) نگه‌داری می‌شود.

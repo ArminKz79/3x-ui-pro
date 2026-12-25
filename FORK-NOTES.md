@@ -19,7 +19,7 @@ Upstream replaced the *Fragmentation* and *Noises* tabs with *Final Mask*. The f
 Removed sponsor banners on the login page and dashboard, the `/sponsors` page, its sidebar/router/command-palette entries, and the `menu.sponsors` key in all 14 locales. Files: `LoginPage.tsx`, `IndexPage.tsx`, `CommandPalette.tsx`, `panelRoutes.tsx`. Unused sponsor components still exist in the tree on purpose (smaller diff).
 
 ### 1.3 Per-inbound usage multiplier
-Port of https://github.com/foxiranm5-star/Heimdall-Panel (full port, adapted). Each inbound has `UsageMultiplier` (column `usage_multiplier`, default 1.00, range 1 to 10, step 0.25 in the UI, normalized by `normalizeInboundUsageMultiplier`).
+Port of https://github.com/foxiranm5-star/Heimdall-Panel (full port, adapted). Each inbound has `UsageMultiplier` (column `usage_multiplier`, default 1.00, range 1 to 50, step 0.25 in the UI, normalized by `normalizeInboundUsageMultiplier`).
 
 Design:
 - Xray counts each client under a per-inbound runtime stat email `hmstat_<inboundId>_<16 base32 hash>`. The mapping lives in table `client_inbound_traffics` (model `ClientInboundTraffic`, unique `stat_email`).
