@@ -1331,7 +1331,12 @@ func (s *InboundService) BumpClientsLastOnlineContext(ctx context.Context, email
 			if err := database.LockPostgresWriter(tx); err != nil {
 				return err
 			}
-			for _, batch := range chunkStrings(uniq, sqliteMaxVars) {
+			// Runtime stat identities map back to the logical client's rollup row.
+			logical, err := s.resolveRuntimeEmailsForLastOnline(tx, uniq, now)
+			if err != nil {
+				return err
+			}
+			for _, batch := range chunkStrings(logical, sqliteMaxVars) {
 				if err := tx.Model(xray.ClientTraffic{}).Where("email IN ?", batch).Update("last_online", now).Error; err != nil {
 					return err
 				}

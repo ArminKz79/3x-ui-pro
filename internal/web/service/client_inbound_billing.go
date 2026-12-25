@@ -270,51 +270,6 @@ func syncClientInboundTrafficMappingsForInbound(tx *gorm.DB, inboundID int) erro
 	`, inboundID).Error
 }
 
-func (s *InboundService) upsertClientInboundTrafficMapping(tx *gorm.DB, inboundID int, client *model.Client) error {
-	if tx == nil || inboundID <= 0 || client == nil || strings.TrimSpace(client.Email) == "" {
-		return nil
-	}
-
-	var row struct {
-		ClientID int            `gorm:"column:client_id"`
-		Protocol model.Protocol `gorm:"column:protocol"`
-	}
-
-	if err := tx.Table("clients").
-		Select("clients.id AS client_id, inbounds.protocol AS protocol").
-		Joins("JOIN client_inbounds ON client_inbounds.client_id = clients.id").
-		Joins("JOIN inbounds ON inbounds.id = client_inbounds.inbound_id").
-		Where("clients.email = ? AND client_inbounds.inbound_id = ?", client.Email, inboundID).
-		Limit(1).
-		Scan(&row).Error; err != nil {
-		return err
-	}
-
-	if row.ClientID <= 0 || row.Protocol == model.WireGuard {
-		return nil
-	}
-
-	now := time.Now().UnixMilli()
-	statEmail := clientInboundStatEmail(client.Email, inboundID)
-	if statEmail == "" {
-		return nil
-	}
-
-	mapping := model.ClientInboundTraffic{
-		ClientID:  row.ClientID,
-		InboundID: inboundID,
-		Email:     client.Email,
-		StatEmail: statEmail,
-		CreatedAt: now,
-		UpdatedAt: now,
-	}
-
-	return upsertClientInboundTrafficMappingRow(
-		tx,
-		&mapping,
-	)
-}
-
 type runtimeClientTrafficMapping struct {
 	StatEmail       string  `gorm:"column:stat_email"`
 	Email           string  `gorm:"column:email"`
@@ -641,22 +596,6 @@ func (s *InboundService) CanonicalClientTrafficDeltas(
 	), nil
 }
 
-func resetClientInboundTrafficByEmail(tx *gorm.DB, email string) error {
-	if tx == nil || strings.TrimSpace(email) == "" {
-		return nil
-	}
-	return tx.Model(&model.ClientInboundTraffic{}).
-		Where("email = ?", email).
-		Updates(map[string]any{
-			"actual_up":     0,
-			"actual_down":   0,
-			"billable_up":   0,
-			"billable_down": 0,
-			"last_online":   0,
-			"updated_at":    time.Now().UnixMilli(),
-		}).Error
-}
-
 func resetClientInboundTrafficByEmails(tx *gorm.DB, emails []string) error {
 	uniq := uniqueNonEmptyStrings(emails)
 	if tx == nil || len(uniq) == 0 {
@@ -677,22 +616,6 @@ func resetClientInboundTrafficByEmails(tx *gorm.DB, emails []string) error {
 		}
 	}
 	return nil
-}
-
-func resetClientInboundTrafficByInbound(tx *gorm.DB, inboundID int) error {
-	if tx == nil || inboundID <= 0 {
-		return nil
-	}
-	return tx.Model(&model.ClientInboundTraffic{}).
-		Where("inbound_id = ?", inboundID).
-		Updates(map[string]any{
-			"actual_up":     0,
-			"actual_down":   0,
-			"billable_up":   0,
-			"billable_down": 0,
-			"last_online":   0,
-			"updated_at":    time.Now().UnixMilli(),
-		}).Error
 }
 
 func resetAllClientInboundTraffic(tx *gorm.DB) error {
@@ -741,10 +664,6 @@ func (s *InboundService) runtimeInboundByTag(tag string) *model.Inbound {
 		return nil
 	}
 	return &inbound
-}
-
-func (s *InboundService) runtimeEmailForInboundTag(tag string, logicalEmail string) string {
-	return runtimeClientEmailForInbound(s.runtimeInboundByTag(tag), logicalEmail)
 }
 
 func (s *InboundService) runtimeUserMapForInboundTag(tag string, userMap map[string]any) map[string]any {

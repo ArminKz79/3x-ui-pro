@@ -49,6 +49,8 @@ func TestAdoptedWireFingerprintNormalizesDefaultMultiplier(
 	central := &model.Inbound{
 		Settings:        `{"clients":[]}`,
 		UsageMultiplier: 1,
+		SubSortIndex:    1,
+		TrafficResetDay: 1,
 	}
 
 	snapshot := *central

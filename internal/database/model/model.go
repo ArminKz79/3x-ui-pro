@@ -59,7 +59,7 @@ type Inbound struct {
 	Down             int64  `json:"down" form:"down"`                                         // Download traffic in bytes
 	Total            int64  `json:"total" form:"total"`                                       // Total traffic limit in bytes
 	// Billable usage multiplier; 1.00 means real usage
-	UsageMultiplier      float64              `json:"usageMultiplier" form:"usageMultiplier" gorm:"column:usage_multiplier;default:1.00" example:"1"`
+	UsageMultiplier      float64              `json:"usageMultiplier" form:"usageMultiplier" gorm:"column:usage_multiplier;default:1" example:"1"`
 	Remark               string               `json:"remark" form:"remark" example:"VLESS-443"`                                                                                                                     // Human-readable remark
 	SubSortIndex         int                  `json:"subSortIndex" form:"subSortIndex" gorm:"default:1" validate:"omitempty" example:"1"`                                                                           // Sort order of this inbound's links in subscription output only (lower first; negatives allowed; 0/omitted → 1; ties by id)
 	ExcludeFromSub       bool                 `json:"excludeFromSub" form:"excludeFromSub" gorm:"column:exclude_from_sub;default:false" example:"false"`                                                            // Whether to omit this inbound from subscription output while keeping it operational
