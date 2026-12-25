@@ -308,6 +308,8 @@
       "timeRange": "期間"
     },
     "inbounds": {
+      "changeId": "Change ID",
+      "changeIdHint": "New ID (the inbound must be disabled)",
       "move": {
         "reservationExpired": "移動の予約後にパネルが再起動しました。開始する前に予約を取り消し、新しいプレビューを作成してください。",
         "safeAbort": "移動を安全にキャンセル",

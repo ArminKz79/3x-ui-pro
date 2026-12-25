@@ -308,6 +308,8 @@
       "timeRange": "Rango de tiempo"
     },
     "inbounds": {
+      "changeId": "Change ID",
+      "changeIdHint": "New ID (the inbound must be disabled)",
       "move": {
         "reservationExpired": "El panel se reinició después de reservar el traslado. Cancela la reserva y crea una vista previa nueva antes de empezar.",
         "safeAbort": "Cancelar traslado de forma segura",
