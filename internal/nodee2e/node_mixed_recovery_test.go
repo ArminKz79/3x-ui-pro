@@ -318,7 +318,9 @@ func (f *mixedLoadFixture) finishDelete(t *testing.T, generation string) {
 		t.Fatalf("blocked tombstone lost during workload: generation=%q dirty=%t err=%v", got, dirty, err)
 	}
 	receiver := f.owners[1]
-	present, err := receiver.core.HasInboundUser(t.Context(), mixedDeleteEmail)
+	// The receiver's core holds the client under its per-inbound stat email.
+	statEmail := model.ClientInboundStatEmail(mixedDeleteEmail, receiver.inbounds[0].Id)
+	present, err := receiver.core.HasInboundUser(t.Context(), statEmail)
 	if err != nil || !present {
 		t.Fatalf("blocked receiver must still have the live user: present=%t err=%v", present, err)
 	}
