@@ -33,9 +33,10 @@ func (x *XrayAPI) RemoveBoundVLESSUsers(ctx context.Context, email, id string, r
 		return nil
 	}
 	credential := bound.String()
-	var tags []string
+	type liveUser struct{ tag, email string }
+	var matches []liveUser
 	unknown, err := x.visitInboundUsers(ctx, email, func(tag string, users []*protocol.User) bool {
-		if len(users) == 0 || users[0].GetEmail() != email {
+		if len(users) == 0 || users[0].GetEmail() == "" {
 			return false
 		}
 		if len(users) != 1 || users[0].GetAccount() == nil {
@@ -46,7 +47,7 @@ func (x *XrayAPI) RemoveBoundVLESSUsers(ctx context.Context, email, id string, r
 			return true
 		}
 		if v, ok := account.(*vless.Account); ok && strings.EqualFold(v.GetId(), credential) {
-			tags = append(tags, tag)
+			matches = append(matches, liveUser{tag, users[0].GetEmail()})
 		}
 		return false
 	})
@@ -60,8 +61,9 @@ func (x *XrayAPI) RemoveBoundVLESSUsers(ctx context.Context, email, id string, r
 	if err := requireDetached(); err != nil {
 		return err
 	}
-	for _, tag := range tags {
-		if err := x.removeUser(ctx, tag, email); err != nil {
+	for _, match := range matches {
+		// Remove exactly what the core holds, logical or runtime identity.
+		if err := x.removeExactUser(ctx, match.tag, match.email); err != nil {
 			return err
 		}
 	}
@@ -78,7 +80,7 @@ func (x *XrayAPI) visitInboundUsers(ctx context.Context, email string, visit fun
 		return false, err
 	}
 	for _, inbound := range list.GetInbounds() {
-		users, err := client.GetInboundUsers(ctx, &command.GetInboundUserRequest{Tag: inbound.GetTag(), Email: email})
+		stopped, err := visitUserIdentities(ctx, client, inbound.GetTag(), email, visit)
 		if err != nil {
 			// Xray reports this capability result only after it finds the live handler.
 			if st := status.Convert(err); st.Code() == codes.Unknown && st.Message() == "app/proxyman/command: proxy is not a UserManager" {
@@ -86,9 +88,39 @@ func (x *XrayAPI) visitInboundUsers(ctx context.Context, email string, visit fun
 			}
 			return false, err
 		}
-		if visit(inbound.GetTag(), users.GetUsers()) {
+		if stopped {
 			return true, nil
 		}
 	}
 	return false, ctx.Err()
+}
+
+// visitUserIdentities visits every identity one handler may hold for a logical
+// client: the logical email and the per-inbound runtime email.
+func visitUserIdentities(ctx context.Context, client command.HandlerServiceClient, tag, email string, visit func(string, []*protocol.User) bool) (bool, error) {
+	lookup := func(name string) (bool, error) {
+		users, err := client.GetInboundUsers(ctx, &command.GetInboundUserRequest{Tag: tag, Email: name})
+		if err != nil {
+			return false, err
+		}
+		return visit(tag, users.GetUsers()), nil
+	}
+	stopped, err := lookup(email)
+	if err != nil || stopped || RuntimeEmailMatcher == nil {
+		return stopped, err
+	}
+	if mapped := runtimeEmail(tag, email); mapped != email {
+		return lookup(mapped)
+	}
+	// The tag may no longer be in the panel DB, so match the live users instead.
+	all, err := client.GetInboundUsers(ctx, &command.GetInboundUserRequest{Tag: tag})
+	if err != nil {
+		return false, err
+	}
+	for _, user := range all.GetUsers() {
+		if user.GetEmail() != email && RuntimeEmailMatcher(user.GetEmail(), email) && visit(tag, []*protocol.User{user}) {
+			return true, nil
+		}
+	}
+	return false, nil
 }

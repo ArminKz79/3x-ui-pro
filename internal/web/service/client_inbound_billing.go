@@ -726,6 +726,10 @@ func (s *InboundService) resolveRuntimeEmailsForLastOnline(tx *gorm.DB, emails [
 
 func init() {
 	xray.RuntimeEmailResolver = resolveRuntimeEmailByTag
+	xray.RuntimeEmailMatcher = func(runtimeEmail, logicalEmail string) bool {
+		id := inboundIDFromStatEmail(runtimeEmail)
+		return id > 0 && clientInboundStatEmail(logicalEmail, id) == runtimeEmail
+	}
 }
 
 // resolveRuntimeEmailByTag is the hook XrayAPI uses to translate a logical

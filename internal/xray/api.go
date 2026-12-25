@@ -1612,6 +1612,10 @@ func (x *XrayAPI) RemoveUser(inboundTag, email string) error {
 // the user under on the inbound with that tag. nil keeps the logical email.
 var RuntimeEmailResolver func(inboundTag, logicalEmail string) string
 
+// RuntimeEmailMatcher reports whether runtimeEmail is a runtime identity of the
+// logical email. nil means users are only held under their logical email.
+var RuntimeEmailMatcher func(runtimeEmail, logicalEmail string) bool
+
 // runtimeEmail resolves the identity Xray holds for the user. It is idempotent:
 // an email that is already a runtime identity is returned unchanged.
 func runtimeEmail(inboundTag, email string) string {
@@ -1626,7 +1630,11 @@ func runtimeEmail(inboundTag, email string) string {
 
 // removeUser removes a user by logical or runtime email.
 func (x *XrayAPI) removeUser(ctx context.Context, inboundTag, email string) error {
-	email = runtimeEmail(inboundTag, email)
+	return x.removeExactUser(ctx, inboundTag, runtimeEmail(inboundTag, email))
+}
+
+// removeExactUser removes the user registered under exactly this email.
+func (x *XrayAPI) removeExactUser(ctx context.Context, inboundTag, email string) error {
 	if x.HandlerServiceClient == nil {
 		return common.NewError("xray HandlerServiceClient is not initialized")
 	}

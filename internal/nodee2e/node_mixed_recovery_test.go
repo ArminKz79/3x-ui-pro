@@ -375,7 +375,13 @@ func (f *mixedLoadFixture) waitClient(ctx context.Context, email, credential str
 				}
 			}
 			for _, ib := range expected {
-				users, err := (*owner.core.HandlerServiceClient).GetInboundUsers(ctx, &command.GetInboundUserRequest{Tag: ib.Tag, Email: email})
+				// Xray holds the client under its per-inbound stat email.
+				var localID int
+				if err := owner.db.WithContext(ctx).Raw("SELECT id FROM inbounds WHERE tag = ?", ib.Tag).Scan(&localID).Error; err != nil {
+					return err
+				}
+				statEmail := model.ClientInboundStatEmail(email, localID)
+				users, err := (*owner.core.HandlerServiceClient).GetInboundUsers(ctx, &command.GetInboundUserRequest{Tag: ib.Tag, Email: statEmail})
 				if err != nil {
 					return err
 				}
@@ -383,7 +389,7 @@ func (f *mixedLoadFixture) waitClient(ctx context.Context, email, credential str
 				if credential == "" && (len(found) == 0 || len(found) == 1 && found[0].GetEmail() == "" && found[0].GetAccount() == nil) {
 					continue
 				}
-				if len(found) != 1 || found[0].GetEmail() != email || found[0].GetAccount() == nil {
+				if len(found) != 1 || found[0].GetEmail() != statEmail || found[0].GetAccount() == nil {
 					return fmt.Errorf("%s: unexpected Xray user lookup result", ib.Tag)
 				}
 				value, err := found[0].GetAccount().GetInstance()
