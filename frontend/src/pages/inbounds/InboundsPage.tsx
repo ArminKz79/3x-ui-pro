@@ -70,6 +70,7 @@ type RowAction =
   | 'subs'
   | 'clipboard'
   | 'delete'
+  | 'changeId'
   | 'resetTraffic'
   | 'delAllClients'
   | 'attachClients'
