@@ -308,6 +308,8 @@
       "timeRange": "Часовий діапазон"
     },
     "inbounds": {
+      "changeId": "Change ID",
+      "changeIdHint": "New ID (the inbound must be disabled)",
       "move": {
         "reservationExpired": "Панель перезапустилася після резервування перенесення. Перед початком скасуйте резервування та створіть новий попередній перегляд.",
         "safeAbort": "Безпечно скасувати перенесення",

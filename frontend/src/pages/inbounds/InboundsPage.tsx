@@ -570,6 +570,25 @@ export default function InboundsPage({ summaryMode = false }: { summaryMode?: bo
     [modal, refresh, t],
   );
 
+  const promptChangeId = useCallback(
+    (dbInbound: DBInbound) => {
+      openPrompt({
+        title: t('pages.inbounds.changeIdHint'),
+        okText: t('confirm'),
+        type: 'input',
+        value: String(dbInbound.id),
+        confirm: async (value) => {
+          const msg = await HttpUtil.post(`/panel/api/inbounds/${dbInbound.id}/changeId`, {
+            newId: Number(value.trim()),
+          });
+          if (msg?.success) await refresh();
+          return !!msg?.success;
+        },
+      });
+    },
+    [openPrompt, refresh, t],
+  );
+
   const confirmDelAllClients = useCallback(
     (dbInbound: DBInbound) => {
       const count = clientCount[dbInbound.id]?.clients;
@@ -732,6 +751,9 @@ export default function InboundsPage({ summaryMode = false }: { summaryMode?: bo
         case 'resetTraffic':
           confirmResetTraffic(target);
           break;
+        case 'changeId':
+          promptChangeId(target);
+          break;
         case 'delAllClients':
           confirmDelAllClients(target);
           break;
@@ -780,6 +802,7 @@ export default function InboundsPage({ summaryMode = false }: { summaryMode?: bo
       exportInboundClipboard,
       confirmDelete,
       confirmResetTraffic,
+      promptChangeId,
       confirmDelAllClients,
       confirmClone,
       messageApi,

@@ -75,6 +75,13 @@ export function buildRowActionsMenu({
     icon: <RetweetOutlined aria-hidden />,
     label: t('pages.inbounds.resetTraffic'),
   });
+  if (record.nodeId == null) {
+    items.push({
+      key: 'changeId',
+      icon: <EditOutlined aria-hidden />,
+      label: t('pages.inbounds.changeId'),
+    });
+  }
   items.push({
     key: 'clone',
     icon: <BlockOutlined aria-hidden />,

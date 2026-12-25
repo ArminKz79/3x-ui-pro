@@ -308,6 +308,8 @@
       "timeRange": "النطاق الزمني"
     },
     "inbounds": {
+      "changeId": "Change ID",
+      "changeIdHint": "New ID (the inbound must be disabled)",
       "move": {
         "reservationExpired": "أُعيد تشغيل اللوحة بعد حجز عملية النقل. ألغِ الحجز وأنشئ معاينة جديدة قبل البدء.",
         "safeAbort": "إلغاء النقل بأمان",

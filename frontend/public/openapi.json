@@ -8276,6 +8276,11 @@
             "description": "Upload traffic in bytes",
             "format": "int64",
             "type": "integer"
+          },
+          "usageMultiplier": {
+            "description": "Billable usage multiplier; 1.00 means real usage",
+            "example": 1,
+            "type": "number"
           }
         },
         "required": [
@@ -8301,7 +8306,8 @@
           "total",
           "trafficReset",
           "trafficResetDay",
-          "up"
+          "up",
+          "usageMultiplier"
         ],
         "type": "object"
       },
@@ -8735,7 +8741,8 @@
                       "total": 0,
                       "trafficReset": "never",
                       "trafficResetDay": 1,
-                      "up": 0
+                      "up": 0,
+                      "usageMultiplier": 1
                     }
                   ]
                 }
@@ -10525,6 +10532,60 @@
               },
               "example": {
                 "enable": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "msg": {
+                      "type": "string"
+                    },
+                    "obj": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/panel/api/inbounds/{id}/changeId": {
+      "post": {
+        "tags": [
+          "Inbounds"
+        ],
+        "summary": "Change the ID of a disabled local inbound. Every reference to it is moved to the new ID.",
+        "operationId": "post_panel_api_inbounds_id_changeId",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Current inbound ID.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "newId": 4
               }
             }
           }
@@ -25156,7 +25217,8 @@
                   "total": 0,
                   "trafficReset": "never",
                   "trafficResetDay": 1,
-                  "up": 0
+                  "up": 0,
+                  "usageMultiplier": 1
                 }
               ],
               "time": 1735689600000
