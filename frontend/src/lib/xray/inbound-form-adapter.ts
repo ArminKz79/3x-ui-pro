@@ -120,7 +120,7 @@ const SHARE_ADDR_STRATEGIES: ShareAddrStrategy[] = ['node', 'listen', 'custom'];
 function coerceUsageMultiplier(v: unknown): number {
   const n = Number(v);
   if (!Number.isFinite(n)) return 1;
-  return Math.min(10, Math.max(1, Math.round(n * 100) / 100));
+  return Math.min(50, Math.max(1, Math.round(n * 100) / 100));
 }
 
 function coerceTrafficReset(v: unknown): TrafficReset {
