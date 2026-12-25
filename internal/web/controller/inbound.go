@@ -170,7 +170,6 @@ func (a *InboundController) initRouter(g *gin.RouterGroup) {
 	g.POST("/setEnable/:id", a.setInboundEnable)
 	g.POST("/:id/subSortIndex", a.setInboundSubSortIndex)
 	g.POST("/:id/resetTraffic", a.resetInboundTraffic)
-	g.POST("/:id/changeId", a.changeInboundID)
 	g.POST("/:id/delAllClients", a.delAllInboundClients)
 	g.POST("/resetAllTraffics", a.resetAllTraffics)
 	g.POST("/import", a.importInbound)
@@ -557,28 +556,6 @@ func (a *InboundController) setInboundEnable(c *gin.Context) {
 	// instead of fetching + serialising the whole inbound list. Other open
 	// sessions re-fetch via REST. The toggling admin's own UI already
 	// updated optimistically.
-	websocket.BroadcastInvalidate(websocket.MessageTypeInbounds)
-}
-
-// changeInboundID renumbers a disabled local inbound.
-func (a *InboundController) changeInboundID(c *gin.Context) {
-	id, err := strconv.Atoi(c.Param("id"))
-	if err != nil {
-		jsonMsg(c, I18nWeb(c, "somethingWentWrong"), err)
-		return
-	}
-	var f struct {
-		NewID int `json:"newId" form:"newId"`
-	}
-	if err := c.ShouldBind(&f); err != nil {
-		jsonMsg(c, I18nWeb(c, "somethingWentWrong"), err)
-		return
-	}
-	if err := a.inboundService.ChangeInboundID(id, f.NewID); err != nil {
-		jsonMsg(c, I18nWeb(c, "somethingWentWrong"), err)
-		return
-	}
-	jsonMsg(c, I18nWeb(c, "pages.inbounds.toasts.inboundUpdateSuccess"), nil)
 	websocket.BroadcastInvalidate(websocket.MessageTypeInbounds)
 }
 

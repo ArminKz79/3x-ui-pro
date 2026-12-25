@@ -308,8 +308,6 @@
       "timeRange": "时间范围"
     },
     "inbounds": {
-      "changeId": "Change ID",
-      "changeIdHint": "New ID (the inbound must be disabled)",
       "move": {
         "reservationExpired": "预留迁移后面板已重启。请先取消预留并重新生成预览，然后再开始迁移。",
         "safeAbort": "安全取消迁移",

@@ -308,8 +308,6 @@
       "timeRange": "Time range"
     },
     "inbounds": {
-      "changeId": "Change ID",
-      "changeIdHint": "New ID (the inbound must be disabled)",
       "move": {
         "reservationExpired": "The panel restarted after this move was reserved. Cancel it and create a new preview before starting.",
         "safeAbort": "Safely cancel move",

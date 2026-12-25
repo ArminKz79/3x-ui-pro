@@ -37,9 +37,6 @@ Design:
 - `.github/workflows/release.yml` builds only on pushed `v*.*.*` tags. `dev-latest` is gone.
 - `README.md` is Persian (default), `README.en.md` English. No Docker image is published.
 
-### 1.5 Changing inbound IDs
-`POST /panel/api/inbounds/:id/changeId` (`inbound_change_id.go`, row menu "Change ID"). Only for a disabled, local (non-node) inbound. Deleting an inbound now resets the ID sequence to `MAX(id)`, so the last freed ID is reused. Do not use on a panel that is itself a node of a master.
-
 ## 2. Rules and gotchas
 - The panel version comes from `internal/config/version` (file, trailing LF), **not** from the git tag. Bump the file *before* tagging. Write it with `printf '1.1.1\n' > internal/config/version`.
 - Release flow: bump version, commit, push `main`, `git tag vX.Y.Z`, `git push origin vX.Y.Z`, wait for the Release workflow. Pushing workflow files needs a PAT with `repo` + `workflow` scopes. Delete the PAT afterwards. Never paste tokens in chat.

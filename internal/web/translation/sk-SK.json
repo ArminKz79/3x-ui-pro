@@ -308,8 +308,6 @@
       "timeRange": "Časový rozsah"
     },
     "inbounds": {
-      "changeId": "Change ID",
-      "changeIdHint": "New ID (the inbound must be disabled)",
       "move": {
         "reservationExpired": "Panel sa reštartoval po rezervácii presunu. Pred spustením zrušte rezerváciu a vytvorte nový náhľad.",
         "safeAbort": "Bezpečne zrušiť presun",

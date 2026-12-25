@@ -10559,60 +10559,6 @@
         }
       }
     },
-    "/panel/api/inbounds/{id}/changeId": {
-      "post": {
-        "tags": [
-          "Inbounds"
-        ],
-        "summary": "Change the ID of a disabled local inbound. Every reference to it is moved to the new ID.",
-        "operationId": "post_panel_api_inbounds_id_changeId",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "description": "Current inbound ID.",
-            "schema": {
-              "type": "integer"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object"
-              },
-              "example": {
-                "newId": 4
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "success": {
-                      "type": "boolean"
-                    },
-                    "msg": {
-                      "type": "string"
-                    },
-                    "obj": {}
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/panel/api/inbounds/{id}/guardedRemark": {
       "post": {
         "tags": [

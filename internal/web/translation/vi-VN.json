@@ -308,8 +308,6 @@
       "timeRange": "Khoảng thời gian"
     },
     "inbounds": {
-      "changeId": "Change ID",
-      "changeIdHint": "New ID (the inbound must be disabled)",
       "move": {
         "reservationExpired": "Bảng điều khiển đã khởi động lại sau khi đặt trước việc di chuyển. Hãy hủy đặt trước và tạo bản xem trước mới trước khi bắt đầu.",
         "safeAbort": "Hủy di chuyển an toàn",

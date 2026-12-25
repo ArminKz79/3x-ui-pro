@@ -308,8 +308,6 @@
       "timeRange": "Временной диапазон"
     },
     "inbounds": {
-      "changeId": "Change ID",
-      "changeIdHint": "New ID (the inbound must be disabled)",
       "move": {
         "reservationExpired": "Панель перезапустилась после резервирования переноса. Отмените резервирование и создайте новый предварительный просмотр перед запуском.",
         "safeAbort": "Безопасно отменить перенос",

@@ -714,14 +714,6 @@ export const sections: readonly Section[] = [
       },
       {
         method: 'POST',
-        path: '/panel/api/inbounds/:id/changeId',
-        summary:
-          'Change the ID of a disabled local inbound. Every reference to it is moved to the new ID.',
-        params: [{ name: 'id', in: 'path', type: 'number', desc: 'Current inbound ID.' }],
-        body: '{\n  "newId": 4\n}',
-      },
-      {
-        method: 'POST',
         path: '/panel/api/inbounds/:id/guardedRemark',
         summary: 'Reconcile the remark of an independent inbound during a pending node delete.',
         description:

@@ -1997,6 +1997,17 @@ func (s *InboundService) delInbound(id int) (bool, func(), error) {
 			needRestart = true
 		}
 	}
+	if !database.IsPostgres() {
+		var count int64
+		if err := db.Model(&model.Inbound{}).Count(&count).Error; err != nil {
+			return needRestart, nodePush, err
+		}
+		if count == 0 {
+			if err := db.Exec("DELETE FROM sqlite_sequence WHERE name = ?", "inbounds").Error; err != nil {
+				return needRestart, nodePush, err
+			}
+		}
+	}
 	// Drop the egress SOCKS bridge a routed mtproto inbound left in the config.
 	if mtprotoRoutesThroughXray(&ib) {
 		needRestart = true
@@ -2013,8 +2024,7 @@ func (s *InboundService) deleteInboundRow(tx *gorm.DB, id int) error {
 	if err := tx.Delete(model.Inbound{}, id).Error; err != nil {
 		return err
 	}
-	// Also removes hosts, fallbacks and per-inbound usage rows.
-	if err := purgeInboundIDLeftovers(tx, id); err != nil {
+	if _, err := database.DeleteHosts(tx, "inbound_id = ?", id); err != nil {
 		return err
 	}
 	if err := database.PruneHostGroupClientGroupsTx(tx); err != nil {
@@ -2036,7 +2046,7 @@ func (s *InboundService) deleteInboundRow(tx *gorm.DB, id int) error {
 			return err
 		}
 	}
-	return resetInboundIDSequence(tx)
+	return nil
 }
 
 type BulkDelInboundResult struct {

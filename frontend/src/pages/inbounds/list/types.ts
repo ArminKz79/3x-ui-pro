@@ -68,7 +68,6 @@ export type RowAction =
   | 'clipboard'
   | 'delete'
   | 'resetTraffic'
-  | 'changeId'
   | 'delAllClients'
   | 'clone';
 
