@@ -90,12 +90,12 @@ bash <(curl -Ls https://raw.githubusercontent.com/ArminKz79/3x-ui-pro/main/insta
 
 </div>
 
-برای نصب یک نسخه‌ی مشخص، تگ آن را به انتهای دستور اضافه کنید (مثلاً `v1.1.0`):
+برای نصب یک نسخه‌ی مشخص، تگ آن را به انتهای دستور اضافه کنید (مثلاً `v1.1.1`):
 
 <div dir="ltr">
 
 ```bash
-bash <(curl -Ls https://raw.githubusercontent.com/ArminKz79/3x-ui-pro/main/install.sh) v1.1.0
+bash <(curl -Ls https://raw.githubusercontent.com/ArminKz79/3x-ui-pro/main/install.sh) v1.1.1
 ```
 
 </div>

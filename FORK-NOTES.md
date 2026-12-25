@@ -4,7 +4,7 @@ Technical handover for anyone (human or AI assistant) continuing this fork.
 Persian version: [FORK-NOTES.fa.md](FORK-NOTES.fa.md).
 
 - Fork: https://github.com/ArminKz79/3x-ui-pro (public, GPL-3.0)
-- Upstream: https://github.com/MHSanaei/3x-ui. Current base: **v3.13.0** (merged by hand). Fork version: **v1.1.0**.
+- Upstream: https://github.com/MHSanaei/3x-ui. Current base: **v3.13.0** (merged by hand). Fork version: **v1.1.1**.
 - Stack: Go backend in `internal/`, React/TypeScript frontend in `frontend/`, translations in `internal/web/translation/*.json` (14 locales).
 
 ## 1. What the fork changes

@@ -88,10 +88,10 @@ The fork is not synced with upstream automatically; new upstream versions are me
 bash <(curl -Ls https://raw.githubusercontent.com/ArminKz79/3x-ui-pro/main/install.sh)
 ```
 
-To install a specific version, append its tag (e.g. `v1.1.0`):
+To install a specific version, append its tag (e.g. `v1.1.1`):
 
 ```bash
-bash <(curl -Ls https://raw.githubusercontent.com/ArminKz79/3x-ui-pro/main/install.sh) v1.1.0
+bash <(curl -Ls https://raw.githubusercontent.com/ArminKz79/3x-ui-pro/main/install.sh) v1.1.1
 ```
 
 During installation a random username, password, and access path are generated. After installation, run `x-ui` to open the management menu, where you can start/stop the service, view or reset your login credentials, manage SSL certificates, and more.

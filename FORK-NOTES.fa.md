@@ -5,7 +5,7 @@
 راهنمای فنی برای هر کسی (انسان یا دستیار هوش مصنوعی) که این فورک را ادامه می‌دهد. نسخه‌ی انگلیسی: [FORK-NOTES.md](FORK-NOTES.md).
 
 - فورک: https://github.com/ArminKz79/3x-ui-pro (عمومی، GPL-3.0)
-- مخزن اصلی: https://github.com/MHSanaei/3x-ui. پایه‌ی فعلی: **v3.13.0** (ادغام دستی). نسخه‌ی فورک: **v1.1.0**.
+- مخزن اصلی: https://github.com/MHSanaei/3x-ui. پایه‌ی فعلی: **v3.13.0** (ادغام دستی). نسخه‌ی فورک: **v1.1.1**.
 - ساختار: بک‌اند Go در `internal/`، فرانت React/TypeScript در `frontend/`، ترجمه‌ها در `internal/web/translation/*.json` (۱۴ زبان).
 
 ## ۱. فورک چه چیزهایی را تغییر داده
